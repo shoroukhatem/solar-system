@@ -4,7 +4,7 @@ pipeline {
     stages {
         stage('Check Out') {
             steps {
-               checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[url: 'https://github.com/shoroukhatem/solar-system.git']])
+               checkout scmGit(branches: [[name: '*/main']], extensions: [], userRemoteConfigs: [[credentialsId: 'githubtoken', url: 'https://github.com/shoroukhatem/solar-system.git']])
             }
         }
 		
