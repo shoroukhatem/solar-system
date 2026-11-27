@@ -14,7 +14,7 @@ pipeline {
             steps {
               sh '''
 				cd /opt/solar-system/frontend
-				docker build -d -t 'frontend-test' .
+				docker build -t 'frontend-test' .
 
 			  '''
             }
@@ -23,7 +23,7 @@ pipeline {
             steps {
               sh '''
 				cd /opt/solar-system/backend
-				docker build -d -t 'backend-test' .
+				docker build -t 'backend-test' .
 			  '''
             }
         }
