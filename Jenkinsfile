@@ -14,7 +14,7 @@ pipeline {
             steps {
               sh '''
 				cd /opt/solar-system/frontend
-				docker build -t 'frontend-test' .
+				sudo docker build -t 'frontend-test' .
 
 			  '''
             }
@@ -23,7 +23,7 @@ pipeline {
             steps {
               sh '''
 				cd /opt/solar-system/backend
-				docker build -t 'backend-test' .
+				sudo docker build -t 'backend-test' .
 			  '''
             }
         }
@@ -41,7 +41,7 @@ pipeline {
 		stage('create Images and deploy') {
             steps {
               sh '''
-			   docker compose up -d
+			   sudo docker compose up -d
 			  '''
             }
         }
@@ -49,7 +49,7 @@ pipeline {
 		stage('Health check') {
             steps {
               sh '''
-			   stat_count=$(docker ps -a | grep 'UP' | wc -l)
+			   stat_count=$(sudo docker ps -a | grep 'UP' | wc -l)
 			   if [$(stat_count)-eq 3];
 			   then
 				echo "all containers running fine"  
