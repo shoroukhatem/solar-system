@@ -1,0 +1,39 @@
+services:
+  mongo-db:
+    image: mongodb/mongodb-atlas-local
+    hostname: mongo-db
+    container_name: mongo-db
+    environment:
+      - MONGODB_INITDB_ROOT_USERNAME: solar-user
+      - MONGODB_INITDB_ROOT_PASSWORD: solar-db
+    networks: 
+      - solar-network
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-db-volume:/data/db
+  backend:
+    build: ./backend
+    container_name: nodejs-backend
+    networks: solar-network
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo-db
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    networks: solar-network
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+networks: 
+  solar-network:
+    driver: bridge
+
+
+volumes: 
+  mongo-db-volume:
