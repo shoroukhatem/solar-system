@@ -8,16 +8,7 @@ pipeline {
             }
         }
 		
-		stage('Install Dependencies') {
-            steps {
-              sh '''
-				sudo apt update ;
-				sudo apt install nodejs -y ;
-				sudo apt install npm -y ;
-				npm install -y ;
-			  '''
-            }
-		}
+
 		
 		stage('Build front end') {
             steps {
