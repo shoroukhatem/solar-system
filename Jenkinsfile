@@ -11,10 +11,10 @@ pipeline {
 		stage('Install Dependencies') {
             steps {
               sh '''
-				sudo apt update
-				sudo apt install nodejs
-				sudo apt install npm
-				npm install
+				sudo apt update ;
+				sudo apt install nodejs -y ;
+				sudo apt install npm -y ;
+				npm install -y ;
 			  '''
             }
 		}
