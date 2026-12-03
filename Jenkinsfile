@@ -31,8 +31,8 @@ pipeline {
 		stage('Test') {
             steps {
               sh '''
-			 docker exec backend-test npm test 
-			  docker exec backend-test npm run coverage
+		         sudo docker exec backend-test npm test 
+			 sudo docker exec backend-test npm run coverage
 			  '''
             }
         }
