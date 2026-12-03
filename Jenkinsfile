@@ -42,7 +42,7 @@ pipeline {
             steps {
               sh '''
 			   stat_count=$(sudo docker ps -a | grep 'UP' | wc -l)
-			   if [ $(stat_count)-eq 3 ];
+			   if [ $(stat_count) -eq 3 ];
 			   then
 				echo "all containers running fine"  
 			   else
@@ -56,8 +56,8 @@ pipeline {
 		stage('Test') {
             steps {
               sh '''
-		         sudo docker exec backend npm test 
-				sudo docker exec backend npm run coverage
+		         sudo docker exec nodejs-backend  npm test 
+				sudo docker exec nodejs-backend npm run coverage
 			  '''
             }
         }
