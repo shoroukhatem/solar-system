@@ -41,14 +41,17 @@ pipeline {
 		stage('Health check') {
             steps {
               sh '''
-			   stat_count=$(sudo docker ps -a | grep 'UP' | wc -l)
-			   if [ "$stat_count" -eq 3 ];
-			   then
-				echo "all containers running fine"  
-			   else
-				echo "there is something wrong with the containe"
-				exit 1
-				fi
+		 stat_count=$(sudo docker ps --filter "status=running" -q | wc -l)
+
+            echo "Running containers: $stat_count"
+
+            if [ "$stat_count" -eq 3 ]; then
+                echo "All containers are running fine"
+            else
+                echo "Something is wrong with the containers"
+                sudo docker ps -a
+                exit 1
+            fi
 			  '''
             }
         }
