@@ -31,8 +31,8 @@ pipeline {
 		stage('Test') {
             steps {
               sh '''
-			  npm test
-			  npm run coverage
+			 docker exec backend-test npm test 
+			  docker exec backend-test npm run coverage
 			  '''
             }
         }
@@ -41,6 +41,7 @@ pipeline {
 		stage('create Images and deploy') {
             steps {
               sh '''
+			cd /opt/solar-system
 			   sudo docker compose up -d
 			  '''
             }
