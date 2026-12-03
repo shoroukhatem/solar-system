@@ -28,15 +28,6 @@ pipeline {
             }
         }
 		
-		stage('Test') {
-            steps {
-              sh '''
-		         sudo docker exec backend-test npm test 
-			 sudo docker exec backend-test npm run coverage
-			  '''
-            }
-        }
-		
 		
 		stage('create Images and deploy') {
             steps {
@@ -58,6 +49,15 @@ pipeline {
 				echo "there is something wrong with the containe"
 				exit 1
 				fi
+			  '''
+            }
+        }
+		
+		stage('Test') {
+            steps {
+              sh '''
+		         sudo docker exec backend npm test 
+				sudo docker exec backend npm run coverage
 			  '''
             }
         }
