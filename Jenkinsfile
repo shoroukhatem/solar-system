@@ -42,7 +42,7 @@ pipeline {
             steps {
               sh '''
 			   stat_count=$(sudo docker ps -a | grep 'UP' | wc -l)
-			   if [$(stat_count)-eq 3];
+			   if [ $(stat_count)-eq 3 ];
 			   then
 				echo "all containers running fine"  
 			   else
