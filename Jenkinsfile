@@ -10,20 +10,21 @@ pipeline {
 		
 
 		
-		stage('Build front end') {
+		stage('Install Dependencies') {
             steps {
               sh '''
-				cd /opt/solar-system/frontend
-				sudo docker build -t 'frontend-test' .
+				cd /opt/solar-system/backend
+				sudo npm install
 
 			  '''
             }
         }
-		stage('Build back end') {
+		stage('Test') {
             steps {
-              sh '''
-				cd /opt/solar-system/backend
-				sudo docker build -t 'backend-test' .
+      		  sh '''
+		  cd /opt/solar-system/backend
+		         sudo  npm test 
+				sudo npm run coverage
 			  '''
             }
         }
@@ -56,14 +57,8 @@ pipeline {
             }
         }
 		
-		stage('Test') {
-            steps {
-              sh '''
-		         sudo docker exec nodejs-backend  npm test; 
-				sudo docker exec nodejs-backend npm run coverage;
-			  '''
-            }
-        }
+
+       
     }
 }
 
